@@ -99,17 +99,17 @@ CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
 
 :root {
-  --bg-1: #e8e2f6;
-  --bg-2: #f3e6ee;
-  --bg-3: #e1ecf8;
-  --clay: #efeaf8;
-  --clay-deep: #e6e0f3;
-  --text: #77718f;
-  --text-soft: #9b96b3;
-  --heading: #655f86;
-  --accent: #b3a2ef;
-  --shadow-dark: rgba(158, 146, 196, 0.38);
-  --shadow-light: rgba(255, 255, 255, 0.9);
+  --bg-1: #c9bdea;
+  --bg-2: #e3c9dc;
+  --bg-3: #bcd0ee;
+  --clay: #e9e2f6;
+  --clay-deep: #ddd5f0;
+  --text: #6a6485;
+  --text-soft: #8d87a8;
+  --heading: #574f7c;
+  --accent: #a794ea;
+  --shadow-dark: rgba(125, 110, 178, 0.45);
+  --shadow-light: rgba(255, 255, 255, 0.75);
 }
 
 html, body, [class*="css"], .stApp, .stApp * {
@@ -209,22 +209,41 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   color: var(--text) !important;
   font-weight: 700; font-size: .86rem;
 }
-div[data-baseweb="select"] > div,
+div[data-baseweb="select"],
 div[data-baseweb="input"],
 div[data-baseweb="base-input"] {
   background: var(--clay-deep) !important;
   border: none !important;
   border-radius: 18px !important;
-  box-shadow: inset 5px 5px 10px rgba(171,160,210,.35), inset -5px -5px 10px rgba(255,255,255,.85);
-  color: var(--text) !important;
+  box-shadow: inset 5px 5px 10px rgba(125,110,178,.32), inset -5px -5px 10px rgba(255,255,255,.7);
   transition: box-shadow .3s ease;
 }
-div[data-baseweb="select"] > div:focus-within,
-div[data-baseweb="input"]:focus-within {
-  box-shadow: inset 5px 5px 10px rgba(171,160,210,.45), inset -5px -5px 10px rgba(255,255,255,.9), 0 0 0 3px rgba(179,162,239,.35);
+div[data-baseweb="select"] *,
+div[data-baseweb="input"] *,
+div[data-baseweb="base-input"] * {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--heading) !important;
+  font-weight: 600;
 }
-div[data-baseweb="select"] span, div[data-baseweb="select"] div,
-input { color: var(--text) !important; font-weight: 600; }
+div[data-baseweb="select"]:focus-within,
+div[data-baseweb="input"]:focus-within {
+  box-shadow: inset 5px 5px 10px rgba(125,110,178,.4), inset -5px -5px 10px rgba(255,255,255,.75), 0 0 0 3px rgba(167,148,234,.4);
+}
+input, textarea { background: transparent !important; color: var(--heading) !important; font-weight: 600; -webkit-text-fill-color: var(--heading) !important; }
+/* catch-all so every select / number box is light, whatever the Streamlit version */
+[data-testid="stSelectbox"] div[data-baseweb="select"],
+[data-testid="stNumberInputContainer"] {
+  background: var(--clay-deep) !important;
+  border: none !important;
+  border-radius: 18px !important;
+  box-shadow: inset 5px 5px 10px rgba(125,110,178,.32), inset -5px -5px 10px rgba(255,255,255,.7);
+}
+[data-testid="stSelectbox"] *, [data-testid="stNumberInput"] * {
+  background-color: transparent !important;
+  color: var(--heading) !important;
+}
+[data-testid="stNumberInput"] button { color: var(--text-soft) !important; }
 div[data-baseweb="select"] svg { fill: var(--text-soft) !important; }
 [data-testid="stNumberInput"] button {
   background: transparent !important; border: none !important; color: var(--text-soft) !important;
@@ -247,8 +266,9 @@ li[role="option"]:hover, li[aria-selected="true"] { background: var(--clay-deep)
 [data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"] { color: var(--text-soft) !important; }
 
 /* ---------- predict button ---------- */
+div.stButton, div[data-testid="stButton"] { width: 100% !important; }
 .stButton > button {
-  width: 100%;
+  width: 100% !important;
   border: none;
   border-radius: 24px;
   padding: .95rem 1rem;
